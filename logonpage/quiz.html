@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHQUIZ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-bg">
+
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h2>TECHQUIZ</h2>
+            <div id="timer">05:00</div>
+        </div>
+
+        <div id="question-box">
+            <h3 id="question">Question Text...</h3>
+            <div class="options">
+                <label><input type="radio" name="option" value="A"> <span id="opt1"></span></label>
+                <label><input type="radio" name="option" value="B"> <span id="opt2"></span></label>
+                <label><input type="radio" name="option" value="C"> <span id="opt3"></span></label>
+                <label><input type="radio" name="option" value="D"> <span id="opt4"></span></label>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button onclick="prevQuestion()">Previous</button>
+            <button onclick="nextQuestion()">Next</button>
+            <button onclick="submitQuiz()">Submit</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

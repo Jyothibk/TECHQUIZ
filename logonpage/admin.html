@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TECHQUIZ</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+// Check if admin is logged in
+if(!localStorage.getItem("isAdmin")){
+    alert("Access denied! Please login as admin.");
+    window.location.href = "admin-login.html";
+}
+</script>
+
+
+ 
+
+</head>
+ <button onclick="adminLogout()">Logout</button>
+
+<script>
+function adminLogout(){
+    localStorage.removeItem("isAdmin");
+    window.location.href = "admin-login.html";
+}
+</script>
+
+<body class="admin-bg">
+    <div class="admin-container">
+        <h2>TECHQUIZ Admin Dashboard</h2>
+        <table id="resultsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>User Name</th>
+                    <th>Score</th>
+                    <th>Time Taken</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Results will be populated here -->
+            </tbody>
+        </table>
+        <button onclick="clearResults()">Clear All Results</button>
+    </div>
+
+    <script>
+        const resultsTableBody = document.querySelector("#resultsTable tbody");
+        const allResults = JSON.parse(localStorage.getItem("TECHQUIZ_Results")) || [];
+
+        if(allResults.length === 0){
+            resultsTableBody.innerHTML = "<tr><td colspan='4'>No quiz attempts yet.</td></tr>";
+        } else {
+            allResults.forEach((result, index) => {
+                let minutes = Math.floor(result.timeTaken / 60);
+                let seconds = result.timeTaken % 60;
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${result.user}</td>
+                    <td>${result.score} / 10</td>
+                    <td>${minutes}m ${seconds}s</td>
+                `;
+                resultsTableBody.appendChild(row);
+            });
+        }
+
+        function clearResults(){
+            if(confirm("Are you sure you want to clear all results?")){
+                localStorage.removeItem("TECHQUIZ_Results");
+                location.reload();
+            }
+        }
+    </script>
+
+   
+
+</body>
+</html>

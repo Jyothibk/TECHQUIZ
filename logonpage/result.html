@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result - TECHQUIZ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="result-bg">
+    <div class="result-container">
+        <h2>Quiz Result</h2>
+        <p id="userName">Name: </p>
+        <p id="userScore">Score: </p>
+        <p id="timeTaken">Time Taken: </p>
+        <button onclick="goHome()">Back to Home</button>
+    </div>
+
+    <script>
+        // Get the last quiz attempt from localStorage
+        const allResults = JSON.parse(localStorage.getItem("TECHQUIZ_Results")) || [];
+        const lastResult = allResults[allResults.length - 1];
+
+        if(lastResult){
+            document.getElementById("userName").innerText = `Name: ${lastResult.user}`;
+            document.getElementById("userScore").innerText = `Score: ${lastResult.score} / 10`;
+            let minutes = Math.floor(lastResult.timeTaken / 60);
+            let seconds = lastResult.timeTaken % 60;
+            document.getElementById("timeTaken").innerText = `Time Taken: ${minutes}m ${seconds}s`;
+        } else {
+            document.getElementById("userName").innerText = "No result found!";
+        }
+
+        function goHome(){
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login - TECHQUIZ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-bg">
+    <div class="container">
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm">
+            <div class="input-box">
+                <input type="text" id="adminUsername" required>
+                <label>Username</label>
+            </div>
+            <div class="input-box">
+                <input type="password" id="adminPassword" required>
+                <label>Password</label>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+<script>
+document.getElementById("adminLoginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = document.getElementById("adminUsername").value;
+    const password = document.getElementById("adminPassword").value;
+
+    // Example hardcoded admin credentials
+    const adminUser = {
+        username: "admin",
+        password: "admin123"
+    };
+
+    if(username === adminUser.username && password === adminUser.password){
+        localStorage.setItem("isAdmin", true); // Mark admin as logged in
+        window.location.href = "admin.html";
+    } else {
+        alert("Invalid Admin Credentials!");
+    }
+});
+</script>
+</body>
+</html>
